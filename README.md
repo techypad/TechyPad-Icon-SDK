@@ -17,6 +17,45 @@ Welcome to the official **TechyPad Icon SDK** repository! This is the central hu
 
 ---
 
+## Icon packs (source preview)
+
+These commands require the local CLI preview. The published 0.1.0 CLI only
+supports plugins. From a checkout of the [Plugin SDK](https://github.com/techypad/TechyPad-Plugins-SDK) CLI preview, use Node.js 24 and run
+`npm ci --ignore-scripts` in the directory containing the CLI package.json.
+
+~~~sh
+node cli/techypad.mjs icon create midnight --yes --author "Studio" --id com.example.midnight
+node cli/techypad.mjs icon validate midnight
+node cli/techypad.mjs icon preview midnight
+node cli/techypad.mjs icon optimize midnight
+node cli/techypad.mjs icon pack midnight
+~~~
+
+Run `node cli/techypad.mjs icon create` for prompts. Choose a permanent ID
+you own. The example has two white outline icons. Replace the files in
+`icons/` with 1-200 PNG, JPEG or simple SVG images. Use unique lowercase
+stems starting with a letter, followed by letters, digits, - or _ (64 characters
+total). Avoid reserved Windows names. Maximum 4 MiB and 16 megapixels per
+image. SVG is limited to 256 KiB of simple ASCII geometry without scripts,
+references, styles or transforms.
+
+Set `background` to `black` or `transparent` in manifest.json. Name state
+pairs using the converted filenames, for example
+`"states": {"sound": ["mute.png", "unmute.png"]}`. For static icons use
+`"states": {}`. Pairs describe two images. Existing apps may require manual
+assignment of each state.
+
+- Preview renders the first nine icons in filename order as approximate
+  desktop and device sheets in `previews/`.
+- Optimize centers images on 256 x 256 PNG canvases in `optimized/`.
+- Pack converts directly from source and writes an unsigned
+  `.techypadiconpack` archive up to 15 MiB with its SHA-256 printed separately.
+  Only the manifest and optimized icons are included.
+
+Source files stay intact. Move existing output folders before regenerating.
+Increment the manifest version before packing a changed release. No account,
+upload, signing key or connected device is required.
+
 ## 🛠️ How to Create Your Own Icon Pack (SDK)
 
 Icon packs allow you to completely customize the look of your TechyPad! By creating a custom icon pack, you can override the default icons of any plugin (like Discord, OBS, Premiere Pro, etc.) with your own designs.
