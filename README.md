@@ -20,7 +20,7 @@ Welcome to the official **TechyPad Icon SDK** repository! This is the central hu
 ## Icon packs (source preview)
 
 These commands require the local CLI preview. The published 0.1.0 CLI only
-supports plugins. From a checkout of the [Plugin SDK](https://github.com/techypad/TechyPad-Plugins-SDK) CLI preview, use Node.js 24 and run
+supports plugins. From a checkout of the [Plugin SDK](https://github.com/techypad/TechyPad-Plugins-SDK) containing [the icon CLI](https://github.com/techypad/TechyPad-Plugins-SDK/pull/2), use Node.js 24 and run
 `npm ci --ignore-scripts` in the directory containing the CLI package.json.
 
 ~~~sh
@@ -29,6 +29,7 @@ node cli/techypad.mjs icon validate midnight
 node cli/techypad.mjs icon preview midnight
 node cli/techypad.mjs icon optimize midnight
 node cli/techypad.mjs icon pack midnight
+node cli/techypad.mjs icon pack midnight --zip
 ~~~
 
 Run `node cli/techypad.mjs icon create` for prompts. Choose a permanent ID
@@ -50,7 +51,7 @@ assignment of each state.
 - Optimize centers images on 256 x 256 PNG canvases in `optimized/`.
 - Pack converts directly from source and writes an unsigned
   `.techypadiconpack` archive up to 15 MiB with its SHA-256 printed separately.
-  Only the manifest and optimized icons are included.
+  Use --zip for marketplace submission. Both formats contain the same manifest and optimized icons. Each version component has at most six digits.
 
 Source files stay intact. Move existing output folders before regenerating.
 Increment the manifest version before packing a changed release. No account,
@@ -58,7 +59,7 @@ upload, signing key or connected device is required.
 
 ## 🛠️ How to Create Your Own Icon Pack (SDK)
 
-Icon packs allow you to completely customize the look of your TechyPad! By creating a custom icon pack, you can override the default icons of any plugin (like Discord, OBS, Premiere Pro, etc.) with your own designs.
+Icon packs allow you to completely customize the look of your TechyPad! By creating a custom icon pack, you can assign your own artwork to keys in the editor.
 
 Icon packs are designed to be extremely easy to create and share—**no coding or compiling required!**
 
@@ -70,10 +71,12 @@ Inside that folder, create a file named `manifest.json`. This tells TechyPad abo
 
 ```json
 {
-  "id": "com.yourname.awesome_icons",
+  "id": "com.yourname.awesome-icons",
   "name": "My Awesome Icons",
   "version": "1.0.0",
-  "author": "Your Name"
+  "author": "Your Name",
+  "background": "transparent",
+  "states": {}
 }
 ```
 > [!IMPORTANT]
@@ -92,19 +95,15 @@ When a user installs your pack, these icons will show up in the TechyPad Icon Li
 
 Because Icon Packs are meant to be easily shared by creators everywhere, they are not compiled into DLLs. They are simply `.zip` files!
 
-### 1. Zipping Your Pack
-1. Open your `my_awesome_icons` folder so you can see `manifest.json` and the `icons/` folder.
-2. Select **both** the `manifest.json` file and the `icons/` folder at the same time (e.g. press Ctrl+A).
-3. Right-click on one of the highlighted items and compress them into a `.zip` file (e.g., `my_awesome_icons.zip`).
+Run these commands from the CLI preview repository with your project in my_awesome_icons.
 
-> [!WARNING]
-> **Do not right-click the parent folder itself to zip it!** If you zip the parent folder, the `manifest.json` will be hidden inside a sub-folder and TechyPad will fail to read it. You must highlight the internal files directly and zip them together.
+~~~sh
+node cli/techypad.mjs icon validate my_awesome_icons
+node cli/techypad.mjs icon preview my_awesome_icons
+node cli/techypad.mjs icon pack my_awesome_icons --zip
+~~~
 
-### 2. Test Locally (Developer Mode)
-Before submitting, make sure it works! 
-1. Open the TechyPad app and go to **Settings**.
-2. Turn on **Developer Mode**.
-3. You can now load your raw `.zip` file directly into the app to test how it looks on your device.
+Check the desktop and device previews. Upload the generated ZIP, which contains manifest.json and the optimized icons at the archive root. Do not zip the source folder.
 
 ---
 
@@ -115,13 +114,13 @@ We love community creations! You cannot share your raw `.zip` file directly with
 Once you are happy with your icon pack and have tested it locally:
 1. Go to **[submit.techypad.in](https://submit.techypad.in)** in your web browser.
 2. Fill out the submission form with your name and pack details.
-3. Upload your raw `.zip` file.
+3. Upload the ZIP generated with `icon pack --zip`.
 4. Our admin team will review your pack. If it meets our quality and security guidelines, we will cryptographically verify it, package it into a secure `.techypadiconpack` file, and publish it on our **[Marketplace](https://marketplace.techypad.in)**!
 
 ### 📜 Rules for Submission
 - **No NSFW Content:** Keep it clean and family-friendly.
 - **Copyright:** Do not steal icons from other artists without permission.
-- **File Size:** Try to keep your images under 144x144 resolution so they load instantly on the hardware.
+- **File Size:** Keep the generated archive at or below 15 MiB.
 ## 🧩 Complete the Experience
 
 The Icon SDK works alongside the rest of the TechyPad developer ecosystem.
