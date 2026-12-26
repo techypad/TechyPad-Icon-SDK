@@ -1,0 +1,3 @@
+# TechyPad icon packs
+
+- [Icon pack CLI and manifest](https://github.com/techypad/TechyPad-Icon-SDK/blob/main/README.md) - See the source preview section for commands, image constraints and state mappings. The 0.1.0 CLI supports plugins only.
